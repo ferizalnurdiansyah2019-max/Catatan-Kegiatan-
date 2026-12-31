@@ -1,4 +1,4 @@
-var CACHE = 'catatan-kegiatan-v1';
+var CACHE = 'catatan-kegiatan-v2';
 var FILES = [
   './',
   './index.html',
