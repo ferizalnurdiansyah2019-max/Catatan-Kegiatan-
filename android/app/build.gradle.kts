@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.catatankegiatan.app"
+    namespace = "com.kegiatan.app"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.catatankegiatan.app"
+        applicationId = "com.kegiatan.app"
         minSdk = 24
         targetSdk = 34
         versionCode = 1
