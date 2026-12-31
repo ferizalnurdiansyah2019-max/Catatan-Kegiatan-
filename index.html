@@ -6,6 +6,7 @@
 <title>Catatan Kegiatan</title>
 <link rel="icon" href="logo.jpg">
 <link rel="apple-touch-icon" href="logo.jpg">
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5c7a3a">
 <style>
 :root{--bg:#eef0e2;--kartu:#fbfbf4;--kartu2:#dde3c8;--teks:#2e3a24;--redup:#75805f;--utama:#5c7a3a;--utamaTeks:#fbfbf4;--aksen:#b5651d;--bahaya:#b03a2e;--peringatan:#d4a017;--selesaiBg:#dfeccb;--jalanBg:#e2e8d8}
@@ -1018,6 +1019,11 @@ setInterval(cekWaktu,5000);
 try{pasangTema(localStorage.getItem('tema_pilihan'));}catch(e){pasangTema('vintageHijau');}
 render();
 cekWaktu();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
 </html>
