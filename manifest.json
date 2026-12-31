@@ -1,0 +1,17 @@
+{
+  "name": "Catatan Kegiatan",
+  "short_name": "Catatan Kegiatan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0e2",
+  "theme_color": "#5c7a3a",
+  "icons": [
+    {
+      "src": "logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
