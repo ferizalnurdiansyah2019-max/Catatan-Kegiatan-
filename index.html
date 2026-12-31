@@ -1024,6 +1024,34 @@ cekWaktu();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js');
 }
+var sudahNotifSW = {};
+function kirimNotifikasiSW(judul, isi, tag) {
+  if (!('serviceWorker' in navigator)) return;
+  if (Notification.permission !== 'granted') return;
+  navigator.serviceWorker.ready.then(function(reg) {
+    reg.showNotification(judul, {
+      body: isi,
+      icon: 'logo.jpg',
+      badge: 'logo.jpg',
+      vibrate: [300, 100, 300, 100, 300],
+      tag: tag,
+      renotify: true
+    });
+  });
+}
+setInterval(function() {
+  try {
+    var data = getData(0);
+    var sekarang = jamSekarang();
+    data.forEach(function(x) {
+      var kunci = keyHari(0) + x.id + x.jam;
+      if (x.jam === sekarang && x.status !== 'selesai' && x.status !== 'berjalan' && !sudahNotifSW[kunci]) {
+        sudahNotifSW[kunci] = true;
+        kirimNotifikasiSW('WAKTUNYA TIBA - ' + x.jam, x.nama + ' - ' + x.ket, kunci);
+      }
+    });
+  } catch (e) {}
+}, 5000);
 </script>
 </body>
 </html>
